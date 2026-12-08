@@ -1,1 +1,4 @@
 https://milliealgr.github.io/SAPS-ordinario-desarrolloweb/
+
+For checking Lighthouse accesibility run "npm install -g lighthouse" 
+and "lighthouse "https://milliealgr.github.io/SAPS-ordinario-desarrolloweb/" --only-categories=performance,accessibility --view"
