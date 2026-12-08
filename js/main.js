@@ -22,21 +22,32 @@ function validateField(field) {
     return errorMessage === "";
 }
 
-contactForm.addEventListener("submit", function (event) {
+contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     confirmation.textContent = "";
+    let valid = true;
 
     for (const field of requiredFields) {
-        validateField(field);
+        if (!validateField(field)) valid = false;
     }
 
-    const firstError = contactForm.querySelector('[aria-invalid="true"]');
+    if (!valid) return;
 
-    if (firstError) {
-        firstError.focus();
-        return;
+    try {
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+            contactForm.reset();
+            confirmation.textContent = "Thank you! We'll get back to you soon.";
+            return;
+        }
+    } catch {
+        confirmation.textContent = "Your message could not be sent. Please try again.";
     }
 
-    contactForm.reset();
-    confirmation.textContent = "Thank you! We'll get back to you soon.";
+    confirmation.textContent = "Your message could not be sent. Please try again.";
 });

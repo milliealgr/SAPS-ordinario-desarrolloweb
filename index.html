@@ -300,35 +300,35 @@
                     </ul>
                 </div>
 
-                <form id="contact-form">
+                <form id="contact-form" action="https://formspree.io/f/mzegzgok" method="POST">
                     <p>Fields marked with * are required.</p>
 
                     <div class="fields">
                         <div>
                             <label for="full-name">Full name *</label>
-                            <input type="text" id="full-name" required aria-describedby="error-full-name">
+                            <input type="text" id="full-name" name="full-name" required aria-describedby="error-full-name">
                             <small id="error-full-name"></small>
                         </div>
 
                         <div>
                             <label for="email">Email address *</label>
-                            <input type="email" id="email" required aria-describedby="error-email">
+                            <input type="email" id="email" name="email" required aria-describedby="error-email">
                             <small id="error-email"></small>
                         </div>
 
                         <div>
                             <label for="phone">Phone number</label>
-                            <input type="tel" id="phone">
+                            <input type="tel" id="phone" name="phone">
                         </div>
 
                         <div>
                             <label for="organization">Institution or organization</label>
-                            <input type="text" id="organization">
+                            <input type="text" id="organization" name="organization">
                         </div>
                     </div>
 
                     <label for="reason">Reason for contacting us *</label>
-                    <select id="reason" required aria-describedby="error-reason">
+                    <select id="reason" name="reason" required aria-describedby="error-reason">
                         <option value="">Select a reason</option>
 
                         <option>More information</option>
@@ -339,11 +339,11 @@
                     <small id="error-reason"></small>
 
                     <label for="message">Message * (at least 20 characters)</label>
-                    <textarea id="message" required minlength="20" aria-describedby="error-message"></textarea>
+                    <textarea id="message" name="message" required minlength="20" aria-describedby="error-message"></textarea>
                     <small id="error-message"></small>
 
                     <label class="consent">
-                        <input type="checkbox" id="consent" required aria-describedby="error-consent"> 
+                        <input type="checkbox" id="consent" name="consent" required aria-describedby="error-consent"> 
                         I agree that my information may be used only to respond to this message.
                     </label>
                     <small id="error-consent"></small>
